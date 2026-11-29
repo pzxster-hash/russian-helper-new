@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Русский помощник</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--ac:#2a5bd7;--bd:#dcdad2;--ok:#1f7a45;--bad:#b3261e;--yl:#fff3c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151514;--card:#201f1e;--tx:#ecebe6;--mut:#a09f98;--ac:#7ea2ff;--bd:#3a3936;--ok:#6fd49a;--bad:#ff8a80;--yl:#4a3f12}}
+:root[data-theme="dark"]{--bg:#151514;--card:#201f1e;--tx:#ecebe6;--mut:#a09f98;--ac:#7ea2ff;--bd:#3a3936;--ok:#6fd49a;--bad:#ff8a80;--yl:#4a3f12}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 2px}.sub{color:var(--mut);margin:0 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{flex:1 1 30%;padding:10px 6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button.b,label.b{padding:10px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.thumb{max-height:90px;border-radius:8px;border:1px solid var(--bd)}
+.muted{color:var(--mut);font-size:14px}.err{color:var(--bad)}
+.corr{background:var(--yl);padding:10px;border-radius:10px;white-space:pre-wrap}
+.sent{display:flex;flex-wrap:wrap;gap:2px 4px;margin:10px 0;padding-bottom:10px;border-bottom:1px dashed var(--bd)}
+.w{display:inline-flex;flex-direction:column;align-items:center}
+.w small{font-size:11px;color:var(--ac);min-height:14px;white-space:nowrap}
+.w span{font-size:17px}.w.fix span{background:var(--yl);border-radius:4px;padding:0 2px}
+.w.c small{color:var(--bad);font-weight:700}
+.w span.m-s,.lg .m-s{text-decoration-line:underline;text-decoration-style:solid;text-decoration-thickness:2px;text-underline-offset:4px}
+.w span.m-p,.lg .m-p{text-decoration-line:underline;text-decoration-style:double;text-decoration-thickness:3px;text-underline-offset:4px}
+.w span.m-d,.lg .m-d{text-decoration-line:underline;text-decoration-style:wavy;text-underline-offset:4px}
+.w span.m-a,.lg .m-a{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:4px}
+.w span.m-v,.lg .m-v{text-decoration-line:underline;text-decoration-style:dashed;text-decoration-thickness:2px;text-underline-offset:4px}
+.w.og span{background:rgba(42,91,215,.16);border-radius:4px}
+.w.br span{font-size:24px;line-height:1;color:var(--ac);font-weight:300}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 0}
+.er{padding:6px 0;border-bottom:1px solid var(--bd)}.er s{color:var(--bad)}.er b{color:var(--ok)}
+.out table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+.out th,.out td{border:1px solid var(--bd);padding:6px 10px;text-align:left}.out th{background:var(--bg)}
+.out h2,.out h3{margin:14px 0 6px}
+.gr,.sc,.nl,.geo{margin:12px 0}.gr svg,.sc svg,.nl svg,.geo svg{width:100%;height:auto;display:block;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:#fff}
+select,input[type=text]{padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;max-width:100%}
+.out mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}.out mjx-container[display="true"]{margin:.6em 0!important}
+</style>
+<style id="skin">
+:root{--bg:#f4f3ff;--card:#fff;--tx:#1b1b2f;--mut:#6a6a85;--ac:#5b4ef5;--ac2:#ff6fa5;--bd:#e3e1f5;--bad:#c62828;--yl:#fff0b3;--sh:0 6px 20px rgba(60,50,160,.10)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12111c;--card:#1d1b2e;--tx:#eceaff;--mut:#a7a5c4;--ac:#8c82ff;--ac2:#ff8cb8;--bd:#34314d;--bad:#ff8a80;--yl:#4a3f12;--sh:0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#12111c;--card:#1d1b2e;--tx:#eceaff;--mut:#a7a5c4;--ac:#8c82ff;--ac2:#ff8cb8;--bd:#34314d;--bad:#ff8a80;--yl:#4a3f12;--sh:0 6px 20px rgba(0,0,0,.35)}
+body{background:linear-gradient(180deg,rgba(91,78,245,.12),transparent 320px),var(--bg);background-color:var(--bg)}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:22px;padding:18px;margin:8px 0 10px;box-shadow:var(--sh)}
+.hero h1{color:#fff;margin:0 0 4px;font-size:26px}.hero p{margin:0;font-size:14px;opacity:.95}
+.tabs{flex-wrap:nowrap;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 2px 10px;margin:0 0 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:76px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:16px;font-size:12px;transition:transform .15s}
+.tab span{font-size:22px;line-height:1}.tab:active{transform:scale(.95)}
+.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;box-shadow:var(--sh)}
+.card{border-radius:18px;box-shadow:var(--sh);border-color:var(--bd)}
+textarea,select,input[type=text]{border-radius:12px;border:1.5px solid var(--bd)}
+textarea:focus,select:focus,input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(91,78,245,.18)}
+button.b,label.b{border-radius:12px;padding:11px 16px}
+button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:700;padding:12px 22px;flex:1 1 200px;box-shadow:var(--sh)}
+button.p:active{transform:scale(.98)}
+.pp{width:100%}
+.drop{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--ac);color:var(--ac);border-radius:14px;padding:14px;font-weight:600;cursor:pointer;background:rgba(91,78,245,.06)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin-top:8px}
+.tb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--bd)}
+.tb img{width:100%;height:100%;object-fit:cover;display:block}
+.tb button{position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;cursor:pointer}
+.cnt{margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip:active{background:var(--ac);color:#fff}
+.out{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:900px){
+main{max-width:1060px;padding:24px 28px}
+.hero{padding:28px 34px}.hero h1{font-size:36px}.hero p{font-size:16px;max-width:680px}
+.tabs{flex-wrap:wrap;overflow:visible;justify-content:center;gap:8px}
+.tab{flex-direction:row;gap:8px;min-width:0;padding:10px 16px;font-size:14px}.tab span{font-size:20px}
+.card{padding:22px}
+textarea{min-height:170px;font-size:17px}
+button.p{flex:0 1 300px}
+.thumbs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.out{font-size:17px;line-height:1.65}
+.gr svg,.sc svg,.nl svg{max-width:760px;margin-left:auto;margin-right:auto}
+}
+</style>
+</head><body><main>
+<div class="hero"><h1>Русский помощник</h1><p>Русский, математика, химия, английский, карты и тексты в одном месте. Фото можно добавлять сразу пачкой.</p></div>
+<div id="warn" class="card err" hidden>ИИ недоступен в этом окне. Откройте страницу по ссылке в Groq.</div>
+<div class="tabs"><button class="tab on" data-t="a"><span>📝</span>Русский</button><button class="tab" data-t="b"><span>🗒️</span>Конспект</button><button class="tab" data-t="c"><span>📐</span>Математика</button><button class="tab" data-t="d"><span>🔤</span>English</button><button class="tab" data-t="e"><span>🎓</span>Проекты</button><button class="tab" data-t="f"><span>🗺️</span>Карты</button><button class="tab" data-t="g"><span>⚗️</span>Хим. и физ.</button><button class="tab" data-t="h"><span>✍️</span>Сочинение</button><button class="tab" data-t="i"><span>❓</span>Вопросы</button><button class="tab" data-t="j"><span>🔬</span>Практич. работы</button><button class="tab" data-t="k"><span>📏</span>Геометрия</button></div>
+
+<section id="a">
+<div class="card">
+<textarea id="txt" placeholder="Вставьте предложение или текст…"></textarea>
+<div class="row">
+<div class="pp" data-n="1"></div>
+<button class="b p" id="go1">Проверить и разобрать</button>
+</div>
+<p class="muted">Над словами часть речи, над запятыми номер правила. Члены предложения подчёркнуты, части сложного предложения в скобках [ ] и ( ), обособленные обороты на голубом фоне.</p>
+</div>
+<div id="res1"></div>
+</section>
+
+<section id="b" hidden>
+<div class="card">
+<div class="chips" data-for="req"><button class="chip" data-v="Сделай конспект по теме: ">Конспект</button><button class="chip" data-v="Сделай таблицу: ">Таблица</button><button class="chip" data-v="Сделай схему со стрелками влево и вправо от слова: ">Схема от слова</button></div>
+<textarea id="req" placeholder="Например: сделай конспект по теме «Причастный оборот» и таблицу с примерами"></textarea>
+<div class="row">
+<div class="pp" data-n="2"></div>
+<button class="b p" id="go2">Сделать</button>
+<button class="b" id="stop" hidden>Стоп</button>
+</div></div>
+<div id="res2" class="card out" hidden></div>
+<div class="row" id="act" hidden><button class="b" id="cp">Копировать</button><button class="b" id="dl">Скачать</button></div>
+</section>
+
+<section id="c" hidden>
+<div class="card">
+<div class="chips" data-for="mt"><button class="chip" data-v="Реши: ">Решить</button><button class="chip" data-v="Построй таблицу значений и график функции: ">График и таблица</button></div>
+<textarea id="mt" placeholder="Вставьте задание или добавьте фото…"></textarea>
+<div class="row"><span class="muted">Таблица и график: x от</span><input id="gx1" type="text" placeholder="-3" style="width:76px"><button class="b" type="button" data-sg="gx1" style="padding:8px 12px;font-weight:700">±</button><span class="muted">до</span><input id="gx2" type="text" placeholder="5" style="width:76px"><button class="b" type="button" data-sg="gx2" style="padding:8px 12px;font-weight:700">±</button><span class="muted">шаг</span><input id="gx3" type="text" inputmode="decimal" placeholder="1" style="width:76px"></div>
+<div class="row">
+<div class="pp" data-n="3"></div>
+<button class="b p" id="go3">Решить</button>
+</div>
+<p class="muted">Дроби, корни и степени выводятся как в учебнике. Запись решения для тетради: коротко, без лишних слов. Таблицу значений и график можно попросить в тексте задания. К геометрическим задачам сайт сам рисует чертёж.</p>
+</div>
+<div id="res3" class="card out" hidden></div>
+</section>
+
+<section id="d" hidden>
+<div class="card"><textarea id="et" placeholder="Слово, фраза или задание по английскому…"></textarea>
+<div class="row"><div class="pp" data-n="4"></div><button class="b p" id="go4">Перевести / выполнить</button></div>
+<p class="muted">Слово: перевод, транскрипция, примеры. Задание: ответы по пунктам с коротким правилом.</p></div>
+<div id="res4" class="card out" hidden></div></section>
+
+<section id="e" hidden>
+<div class="card"><div class="row" style="margin:0 0 10px"><select id="pt"><option>Сообщение</option><option>Проект</option><option>Сочинение</option><option>Презентация</option></select>
+<select id="pn"><option>коротко</option><option selected>средне</option><option>подробно</option></select>
+<input id="pl" type="text" placeholder="Класс или курс"></div>
+<textarea id="pq" placeholder="Тема…" style="min-height:80px"></textarea>
+<textarea id="ps" placeholder="Образец вашего текста (необязательно): вставьте абзац, и текст будет в вашем стиле" style="min-height:80px;margin-top:8px"></textarea>
+<div class="row"><button class="b p" id="go5">Написать</button></div>
+<p class="muted">Это черновик в вашем стиле. Прочитайте, поправьте и перескажите своими словами, чтобы уверенно отвечать по теме.</p></div>
+<div id="res5" class="card out" hidden></div></section>
+
+<section id="f" hidden>
+<div class="card"><div class="row" style="margin:0 0 10px"><select id="ms"><option>географии</option><option>истории</option></select></div>
+<div class="chips" data-for="mq"><button class="chip" data-v="Реки и озёра России">Реки России</button><button class="chip" data-v="Великие географические открытия">Открытия</button></div>
+<textarea id="mq" placeholder="Тема карты, например: «Реки и озёра России» или «Великие географические открытия»" style="min-height:80px"></textarea>
+<div class="row"><div class="pp" data-n="6"></div><button class="b p" id="go6">Составить</button></div>
+<p class="muted">С фото пустой карты сайт нанесёт на неё объекты и подписи, и картинку можно скачать. Без фото составит список объектов и легенду.</p></div>
+<div id="res6" class="card out" hidden></div></section>
+
+<section id="g" hidden>
+<div class="card"><textarea id="gt7" placeholder="Задача, вопросы или тест по химии и физике…"></textarea>
+<div class="row"><div class="pp" data-n="7"></div><button class="b p" id="go7">Решить</button></div>
+<p class="muted">Задачи: Дано, Найти, Решение, Ответ обычными буквами и цифрами, без знаков доллара. Вопросы и тесты: только то, что писать в тетрадь.</p></div>
+<div id="res7" class="card out" hidden></div></section>
+
+<section id="h" hidden>
+<div class="card"><div class="row" style="margin:0 0 10px"><select id="gt"><option>Изложение</option><option>Сжатое изложение</option><option>Сочинение</option></select>
+<select id="gn"><option>коротко (80-120 слов)</option><option selected>средне (150-250 слов)</option><option>подробно (300-400 слов)</option></select>
+<input id="gl" type="text" placeholder="Класс или курс"></div>
+<textarea id="gq" placeholder="Текст для изложения или тема сочинения…"></textarea>
+<div class="row"><div class="pp" data-n="8"></div><button class="b p" id="go8">Написать</button></div>
+<p class="muted">Это черновик. Прочитайте его, поправьте под себя и перескажите своими словами.</p></div>
+<div id="res8" class="card out" hidden></div></section>
+
+<section id="i" hidden>
+<div class="card"><div class="row" style="margin:0 0 10px"><select id="qs"><option>Предмет определить по вопросу</option><option>История</option><option>Биология</option><option>География</option><option>Литература</option><option>Обществознание</option><option>Информатика</option><option>Другое</option></select>
+<select id="qd"><option selected>только вывод и примеры</option><option>кратко</option><option>подробно</option><option>очень подробно</option></select></div>
+<textarea id="qt" placeholder="Напишите вопрос или сфотографируйте страницу с вопросами…" style="min-height:90px"></textarea>
+<div class="row"><div class="pp" data-n="9"></div><button class="b p" id="go9">Ответить</button></div>
+<p class="muted">К каждому вопросу: вывод и примеры. Если нужно больше, выберите «подробно», и добавится развёрнутый ответ. Фото можно добавить сразу пачкой.</p></div>
+<div id="res9" class="card out" hidden></div></section>
+
+<section id="j" hidden>
+<div class="card"><div class="row" style="margin:0 0 10px"><select id="jp"><option>Предмет определить по заданию</option><option>Физика</option><option>Химия</option><option>Биология</option><option>География</option><option>Информатика</option><option>Другое</option></select></div>
+<textarea id="jt" placeholder="Вставьте задание практической работы или сфотографируйте страницу…" style="min-height:90px"></textarea>
+<div class="row"><div class="pp" data-n="10"></div><button class="b p" id="go10">Оформить работу</button></div>
+<p class="muted">Выдаст оформление для тетради: тема, цель, оборудование, ход работы, результаты и вывод. Если нужны ваши измерения, оставит таблицу для заполнения.</p></div>
+<div id="res10" class="card out" hidden></div></section>
+
+<section id="k" hidden>
+<div class="card"><div class="row" style="margin:0 0 10px"><select id="kr"><option selected>Только чертёж, Дано и Найти</option><option>Чертёж и решение</option></select></div>
+<textarea id="kt" placeholder="Вставьте условие геометрической задачи или сфотографируйте страницу…" style="min-height:90px"></textarea>
+<div class="row"><div class="pp" data-n="11"></div><button class="b p" id="go11">Начертить</button></div>
+<p class="muted">Для каждой задачи будет чертёж по условию: буквы у точек, прямые углы, равные отрезки, подписи длин и углов, пунктиром невидимые рёбра и вспомогательные линии. Чертёж нужно проверить с условием.</p></div>
+<div id="res11" class="card out" hidden></div></section>
+
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sample=null,imgOK=false,photo={1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[],9:[],10:[],11:[]},imgMax=12,lastMd='';
+let gid=0;
+function drawGraphs(el){el.querySelectorAll('.gr').forEach(box=>{
+if(box.dataset.done)return;box.dataset.done='1';
+let g;try{g=JSON.parse(box.dataset.g)}catch(e){box.remove();return}
+if(!window.math){box.textContent='График не построен: не загрузилась библиотека.';return}
+const fns=(g.fns||[]).map(o=>{try{return{c:math.compile(String(o.f)),l:o.label||('y = '+o.f)}}catch(e){return null}}).filter(Boolean);
+const T0=g.table&&isFinite(+g.table.from)&&isFinite(+g.table.to)&&+g.table.to>+g.table.from&&+g.table.step>0?{a:+g.table.from,b:+g.table.to,h:+g.table.step}:null;
+let xa=T0?Math.floor(T0.a):Math.floor(+g.xmin),xb=T0?Math.ceil(T0.b):Math.ceil(+g.xmax);if(!isFinite(xa))xa=-6;if(!isFinite(xb)||xb<=xa)xb=xa+12;
+const N=600,cur=[],ys=[];
+fns.forEach(f=>{const pts=[];for(let i=0;i<=N;i++){const x=xa+(xb-xa)*i/N;let y;try{y=f.c.evaluate({x:x})}catch(e){y=NaN}
+if(typeof y!=='number'||!isFinite(y)||Math.abs(y)>1e4)y=NaN;pts.push([x,y]);if(!isNaN(y))ys.push(y)}cur.push(pts)});
+const P=(g.points||[]).filter(p=>isFinite(+p[0])&&isFinite(+p[1])).map(p=>[+p[0],+p[1]]);
+let TB=null;
+if(T0&&fns.length){const xs=[];for(let i=0;i<=40;i++){const x=T0.a+i*T0.h;if(x>T0.b+1e-9)break;xs.push(+x.toFixed(6))}
+TB={xs:xs,rows:fns.map(f=>xs.map(x=>{let y;try{y=f.c.evaluate({x:x})}catch(e){y=NaN}return(typeof y==='number'&&isFinite(y))?+y.toFixed(3):null}))};
+TB.xs.forEach((x,i)=>{const y=TB.rows[0][i];if(y!=null)P.push([x,y])})}
+P.forEach(p=>ys.push(p[1]));
+let ya=+g.ymin,yb=+g.ymax;
+if(!isFinite(ya)||!isFinite(yb)||yb<=ya){if(!ys.length){ya=-6;yb=6}else{ys.sort((a,b)=>a-b);const n=ys.length;ya=ys[Math.floor(n*.02)]-1;yb=ys[Math.max(0,Math.ceil(n*.98)-1)]+1}}
+ya=Math.floor(ya);yb=Math.ceil(yb);if(yb<=ya)yb=ya+1;
+const c=Math.min(32,540/(xb-xa),540/(yb-ya)),L=28,R=24,T=24,B=26,gw=(xb-xa)*c,gh=(yb-ya)*c,W=gw+L+R,H=gh+T+B;
+const sx=x=>L+(x-xa)*c,sy=y=>T+(yb-y)*c;
+const fmt=v=>String(v).replace('-','\u2212');
+const col=['#2a5bd7','#d6452e','#1f7a45','#a05cc8'];
+const id='gc'+(++gid);
+let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="'+id+'"><rect x="'+L+'" y="'+T+'" width="'+gw+'" height="'+gh+'"/></clipPath><marker id="'+id+'a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>';
+for(let v=xa;v<=xb;v++)s+='<line x1="'+sx(v)+'" y1="'+T+'" x2="'+sx(v)+'" y2="'+(T+gh)+'" stroke="#9ec5e8" stroke-width=".8"/>';
+for(let v=ya;v<=yb;v++)s+='<line x1="'+L+'" y1="'+sy(v)+'" x2="'+(L+gw)+'" y2="'+sy(v)+'" stroke="#9ec5e8" stroke-width=".8"/>';
+const ox=(xa<=0&&xb>=0)?sx(0):L,oy=(ya<=0&&yb>=0)?sy(0):T+gh,st=Math.max(1,Math.ceil(Math.max(xb-xa,yb-ya)/20));
+for(let v=xa;v<=xb;v++){if(v===0||((v%st)+st)%st)continue;s+='<line x1="'+sx(v)+'" y1="'+(oy-3)+'" x2="'+sx(v)+'" y2="'+(oy+3)+'" stroke="#111"/><text x="'+sx(v)+'" y="'+(oy+15)+'" text-anchor="middle" font-size="10" fill="#111">'+fmt(v)+'</text>'}
+for(let v=ya;v<=yb;v++){if(v===0||((v%st)+st)%st)continue;s+='<line x1="'+(ox-3)+'" y1="'+sy(v)+'" x2="'+(ox+3)+'" y2="'+sy(v)+'" stroke="#111"/><text x="'+(ox-6)+'" y="'+(sy(v)+3.5)+'" text-anchor="end" font-size="10" fill="#111">'+fmt(v)+'</text>'}
+s+='<text x="'+(ox-6)+'" y="'+(oy+14)+'" text-anchor="end" font-size="10" fill="#111">0</text>';
+s+='<line x1="'+L+'" y1="'+oy+'" x2="'+(L+gw+14)+'" y2="'+oy+'" stroke="#111" stroke-width="1.8" marker-end="url(#'+id+'a)"/><text x="'+(L+gw+12)+'" y="'+(oy+15)+'" font-size="13" font-style="italic" fill="#111">x</text>';
+s+='<line x1="'+ox+'" y1="'+(T+gh)+'" x2="'+ox+'" y2="'+(T-14)+'" stroke="#111" stroke-width="1.8" marker-end="url(#'+id+'a)"/><text x="'+(ox+8)+'" y="'+(T-8)+'" font-size="13" font-style="italic" fill="#111">y</text>';
+s+='<g clip-path="url(#'+id+')">';
+cur.forEach((pts,k)=>{let d='',pen=false,py=0;pts.forEach(([x,y])=>{if(isNaN(y)){pen=false;return}
+if(pen&&Math.abs(y-py)>(yb-ya)*.5)pen=false;
+d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1);pen=true;py=y});
+s+='<path d="'+d+'" fill="none" stroke="'+col[k%4]+'" stroke-width="2.4"/>'});
+P.forEach(p=>{s+='<circle cx="'+sx(p[0])+'" cy="'+sy(p[1])+'" r="3.6" fill="#111"/>'});
+(g.shade||[]).forEach(h=>{const a=h[0]==null?xa:+h[0],b=h[1]==null?xb:+h[1];if(isFinite(a)&&isFinite(b))s+='<line x1="'+sx(a)+'" y1="'+sy(0)+'" x2="'+sx(b)+'" y2="'+sy(0)+'" stroke="#2a5bd7" stroke-width="6" opacity=".75"/>'});
+(g.roots||[]).forEach(r=>{if(isFinite(+r.x))s+='<circle cx="'+sx(+r.x)+'" cy="'+sy(0)+'" r="5.5" fill="'+(r.closed?'#111':'#fff')+'" stroke="#111" stroke-width="2"/>'});
+s+='</g>';
+(g.roots||[]).forEach(r=>{if(isFinite(+r.x)&&r.label){const tx=sx(+r.x),ty=(ya<=0&&yb>=0&&sy(0)<T+gh-26)?sy(0)+28:T+gh-8;s+='<text x="'+tx+'" y="'+ty+'" text-anchor="middle" font-size="12" font-weight="700" fill="#2a5bd7" stroke="#fff" stroke-width="3" paint-order="stroke" style="paint-order:stroke">'+esc(String(r.label).replace(/-/g,'\u2212'))+'</text>'}});
+s+='</svg>';
+const nf=v=>v==null?'\u2014':String(v).replace('-','\u2212');
+let tbl='';if(TB){tbl='<div style="overflow-x:auto"><table><tr><th>x</th>'+TB.xs.map(x=>'<td>'+nf(x)+'</td>').join('')+'</tr>'+TB.rows.map((r,k)=>'<tr><th>'+(fns.length>1?esc(fns[k].l):'y')+'</th>'+r.map(y=>'<td>'+nf(y)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+let leg='<div class="muted">1 клетка = 1 ед.</div>';fns.forEach((f,k)=>{leg+='<div class="muted"><span style="display:inline-block;width:18px;height:3px;background:'+col[k%4]+';vertical-align:middle;margin-right:6px"></span>'+esc(f.l)+'</div>'});
+box.innerHTML=(g.title?'<b>'+esc(g.title)+'</b>':'')+tbl+s+leg});}
+
+function wrapT(t,n){const w=String(t).split(/\s+/),r=[];let c='';w.forEach(x=>{if(c&&(c+' '+x).length>n){r.push(c);c=x}else c=(c+' '+x).trim()});if(c)r.push(c);return r}
+function nodeLn(it){if(typeof it==='string')return wrapT(it,24);const r=wrapT(it.t||'',24);(it.sub||[]).forEach(x=>wrapT('\u2013 '+x,24).forEach(l=>r.push(l)));return r}
+function drawSchemes(el){el.querySelectorAll('.sc').forEach(box=>{
+if(box.dataset.done)return;box.dataset.done='1';
+let g;try{g=JSON.parse(box.dataset.g)}catch(e){box.remove();return}
+const NW=190,CW=150,GAP=70,LH=16,PD=8,GP=14,W=NW*2+CW+GAP*2,id='sa'+(++gid);
+const side=a=>{let y=0;return(a||[]).map(it=>{const ln=nodeLn(it),h=ln.length*LH+2*PD,o={ln:ln,h:h,y:y};y+=h+GP;return o})};
+const Ls=side(g.left),Rs=side(g.right),hs=a=>a.length?a[a.length-1].y+a[a.length-1].h:0;
+const cl=wrapT(g.center||'',14),ch=Math.max(cl.length*20+2*PD,54),H=Math.max(hs(Ls),hs(Rs),ch)+24,cy=H/2;
+let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>';
+const place=(a,x0,left)=>{const off=(H-hs(a))/2;a.forEach(n=>{const y=off+n.y;
+s+='<rect x="'+x0+'" y="'+y+'" width="'+NW+'" height="'+n.h+'" rx="8" fill="#fff" stroke="#2a5bd7" stroke-width="1.6"/>';
+n.ln.forEach((l,i)=>{s+='<text x="'+(x0+NW/2)+'" y="'+(y+PD+12+i*LH)+'" text-anchor="middle" font-size="13" fill="#111">'+esc(l)+'</text>'});
+const xc=left?NW+GAP:NW+GAP+CW,xn=left?NW:NW+GAP*2+CW;
+s+='<line x1="'+xc+'" y1="'+cy+'" x2="'+xn+'" y2="'+(y+n.h/2)+'" stroke="#111" stroke-width="1.7" marker-end="url(#'+id+')"/>'})};
+place(Ls,0,true);place(Rs,NW+GAP*2+CW,false);
+s+='<rect x="'+(NW+GAP)+'" y="'+(cy-ch/2)+'" width="'+CW+'" height="'+ch+'" rx="10" fill="#2a5bd7"/>';
+cl.forEach((l,i)=>{s+='<text x="'+(NW+GAP+CW/2)+'" y="'+(cy-ch/2+PD+15+i*20)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">'+esc(l)+'</text>'});
+box.innerHTML=s+'</svg>'});}
+function runTab(n,getPrompt,tier,post){const pm=post||(t=>t);$('#go'+n).onclick=async()=>{const out=$('#res'+n),im=imgs(n);if(!sample)return;
+out.hidden=false;const p=getPrompt(im);if(!p){out.innerHTML='<span class="muted">Заполните поле или добавьте фото.</span>';return}
+if(im&&!imgOK){fail(out,{code:'images_unavailable'});return}
+const b=$('#go'+n);b.disabled=true;out.textContent='Работаю… это может занять до пары минут';
+try{const o={onText:u=>{out.innerHTML=md(pm(u.text))}};if(tier)o.modelTier=tier;if(im)o.images=im;const x=await sample(withN(p,im),o);out.innerHTML=md(pm(x.text))+(x.truncated?'<p class="muted">Ответ обрезан по длине. Разбейте задание на части.</p>':'');typeset(out)}
+catch(e){if(e&&e.text){out.innerHTML=md(pm(e.text))+'<p class="muted">Ответ оборвался. Нажмите кнопку ещё раз или разбейте задание на части.</p>';typeset(out)}else fail(out,e)}
+b.disabled=false}}
+function drawNumlines(el){el.querySelectorAll('.nl').forEach(box=>{
+if(box.dataset.done)return;box.dataset.done='1';
+let g;try{g=JSON.parse(box.dataset.g)}catch(e){box.remove();return}
+const P=(g.pts||[]).map(p=>({x:+p.x,c:!!p.closed,l:p.label!=null?String(p.label):String(p.x)})),n=P.length;
+const W=560,H=130,Y=84,A=22,B=W-34,id='nl'+(++gid),pos=i=>A+34+(i+1)*(B-A-68)/(n+1);
+const px=v=>{if(v==null)return null;const i=P.findIndex(p=>Math.abs(p.x-(+v))<1e-9);return i<0?null:pos(i)};
+const fm=t=>esc(String(t).replace(/^-/,'\u2212'));
+let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>';
+if(g.label)s+='<text x="6" y="16" font-size="14" font-weight="700" fill="#111">'+esc(g.label)+'</text>';
+(g.hatch||[]).forEach(h=>{const x1=h[0]==null?A:px(h[0]),x2=h[1]==null?B:px(h[1]);if(x1==null||x2==null)return;
+s+='<path d="M'+x1+' '+(Y-2)+'V'+(Y-24)+'H'+x2+'V'+(Y-2)+'" fill="none" stroke="#2a5bd7" stroke-width="1.6"/>';
+for(let x=x1+6;x+8<=x2;x+=8)s+='<line x1="'+x+'" y1="'+(Y-2)+'" x2="'+(x+8)+'" y2="'+(Y-24)+'" stroke="#2a5bd7" stroke-width="1.4"/>'});
+s+='<line x1="'+A+'" y1="'+Y+'" x2="'+(W-14)+'" y2="'+Y+'" stroke="#111" stroke-width="2" marker-end="url(#'+id+')"/><text x="'+(W-14)+'" y="'+(Y+20)+'" font-size="13" font-style="italic" fill="#111">x</text>';
+(g.signs||[]).forEach((t,j)=>{if(j>n)return;const l=j===0?A:pos(j-1),r=j===n?B:pos(j),cx=(l+r)/2;
+s+='<circle cx="'+cx+'" cy="38" r="11" fill="#fff" stroke="#999"/><text x="'+cx+'" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#111">'+(String(t).trim()==='-'||String(t).trim()==='\u2212'?'\u2212':'+')+'</text>'});
+P.forEach((p,i)=>{s+='<circle cx="'+pos(i)+'" cy="'+Y+'" r="6.5" fill="'+(p.c?'#111':'#fff')+'" stroke="#111" stroke-width="2"/><text x="'+pos(i)+'" y="'+(Y+27)+'" text-anchor="middle" font-size="14" fill="#111">'+fm(p.l)+'</text>'});
+box.innerHTML=s+'</svg>'});}
+function drawGeo(el){el.querySelectorAll('.geo').forEach(box=>{
+if(box.dataset.done)return;box.dataset.done='1';
+let g;try{g=JSON.parse(box.dataset.g)}catch(e){box.remove();return}
+const P={};Object.keys(g.pts||{}).forEach(k=>{const v=g.pts[k];if(Array.isArray(v)&&isFinite(+v[0])&&isFinite(+v[1]))P[k]=[+v[0],+v[1]]});
+const names=Object.keys(P);if(!names.length){box.remove();return}
+const circ=(g.circ||[]).map(c=>{const o=Array.isArray(c.o)?c.o:P[c.o];return o&&isFinite(+c.r)?{o:[+o[0],+o[1]],r:+c.r}:null}).filter(Boolean);
+const xs=[],ys=[];names.forEach(n=>{xs.push(P[n][0]);ys.push(P[n][1])});circ.forEach(c=>{xs.push(c.o[0]-c.r,c.o[0]+c.r);ys.push(c.o[1]-c.r,c.o[1]+c.r)});
+const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+const W=560,H=380,M=48,k=Math.min((W-2*M)/Math.max(x1-x0,1e-6),(H-2*M)/Math.max(y1-y0,1e-6)),ox=(W-k*(x1-x0))/2,oy=(H-k*(y1-y0))/2;
+const X=x=>ox+(x-x0)*k,Y=y=>H-oy-(y-y0)*k,S=n=>P[n]?[X(P[n][0]),Y(P[n][1])]:null;
+const nv=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+const cx=names.reduce((a,n)=>a+X(P[n][0]),0)/names.length,cy=names.reduce((a,n)=>a+Y(P[n][1]),0)/names.length;
+const T=(x,y,t,sz,w)=>'<text x="'+x.toFixed(1)+'" y="'+(y+sz*.35).toFixed(1)+'" text-anchor="middle" font-size="'+sz+'" font-weight="'+(w||400)+'" fill="#111" stroke="#fff" stroke-width="4" paint-order="stroke" style="paint-order:stroke">'+esc(t)+'</text>';
+let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+(g.poly||[]).forEach(a=>{const q=a.map(S).filter(Boolean);if(q.length>2)s+='<polygon points="'+q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="#eaf1ff"/>'});
+const line=(a,b,d)=>{const A=S(a),B=S(b);if(A&&B)s+='<line x1="'+A[0].toFixed(1)+'" y1="'+A[1].toFixed(1)+'" x2="'+B[0].toFixed(1)+'" y2="'+B[1].toFixed(1)+'" stroke="#111" stroke-width="'+(d?1.8:2.4)+'"'+(d?' stroke-dasharray="7 5"':'')+' stroke-linecap="round"/>'};
+(g.seg||[]).forEach(q=>line(q[0],q[1],false));(g.dash||[]).forEach(q=>line(q[0],q[1],true));
+circ.forEach(c=>{s+='<circle cx="'+X(c.o[0]).toFixed(1)+'" cy="'+Y(c.o[1]).toFixed(1)+'" r="'+(c.r*k).toFixed(1)+'" fill="none" stroke="#111" stroke-width="2.2"/>'});
+(g.right||[]).forEach(r=>{const A=S(r[0]),V=S(r[1]),C=S(r[2]);if(!A||!V||!C)return;const u=nv(V,A),w=nv(V,C),z=13;
+s+='<path d="M'+(V[0]+u[0]*z).toFixed(1)+' '+(V[1]+u[1]*z).toFixed(1)+'L'+(V[0]+(u[0]+w[0])*z).toFixed(1)+' '+(V[1]+(u[1]+w[1])*z).toFixed(1)+'L'+(V[0]+w[0]*z).toFixed(1)+' '+(V[1]+w[1]*z).toFixed(1)+'" fill="none" stroke="#111" stroke-width="1.8"/>'});
+(g.eq||[]).forEach((grp,gi)=>(grp||[]).forEach(q=>{const A=S(q[0]),B=S(q[1]);if(!A||!B)return;const d=nv(A,B),n=[-d[1],d[0]],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+for(let t=0;t<=gi;t++){const o=(t-gi/2)*6;const px=m[0]+d[0]*o,py=m[1]+d[1]*o;s+='<line x1="'+(px-n[0]*7).toFixed(1)+'" y1="'+(py-n[1]*7).toFixed(1)+'" x2="'+(px+n[0]*7).toFixed(1)+'" y2="'+(py+n[1]*7).toFixed(1)+'" stroke="#111" stroke-width="2"/>'}}));
+(g.ang||[]).forEach(a=>{const p=a.p||[],A=S(p[0]),V=S(p[1]),C=S(p[2]);if(!A||!V||!C)return;const r=26,a1=Math.atan2(A[1]-V[1],A[0]-V[0]),a2=Math.atan2(C[1]-V[1],C[0]-V[0]);
+let dl=a2-a1;while(dl>Math.PI)dl-=2*Math.PI;while(dl<=-Math.PI)dl+=2*Math.PI;
+s+='<path d="M'+(V[0]+r*Math.cos(a1)).toFixed(1)+' '+(V[1]+r*Math.sin(a1)).toFixed(1)+'A'+r+' '+r+' 0 0 '+(dl>0?1:0)+' '+(V[0]+r*Math.cos(a2)).toFixed(1)+' '+(V[1]+r*Math.sin(a2)).toFixed(1)+'" fill="none" stroke="#d6452e" stroke-width="2"/>';
+if(a.t){const am=a1+dl/2;s+=T(V[0]+(r+17)*Math.cos(am),V[1]+(r+17)*Math.sin(am),a.t,14,600)}});
+(g.len||[]).forEach(q=>{const A=S((q.s||[])[0]),B=S((q.s||[])[1]);if(!A||!B||!q.t)return;const d=nv(A,B);let n=[-d[1],d[0]];const m=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+if(n[0]*(m[0]-cx)+n[1]*(m[1]-cy)<0)n=[-n[0],-n[1]];s+=T(m[0]+n[0]*16,m[1]+n[1]*16,q.t,14,600)});
+names.forEach(n=>{const q=S(n);s+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.6" fill="#111"/>';
+const d=nv([cx,cy],q);s+=T(q[0]+d[0]*17,q[1]+d[1]*17,n,18,700)});
+box.innerHTML=(g.title?'<b>'+esc(g.title)+'</b>':'')+s+'</svg>'});}
+const SUPM={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','\u2212':'⁻','n':'ⁿ'},SUBM={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋'};
+function plainMath(t){let s=String(t).replace(/\$/g,'');
+const G={'\\cdot':'·','\\times':'×','\\approx':'≈','\\Delta':'Δ','\\delta':'δ','\\rho':'ρ','\\mu':'μ','\\lambda':'λ','\\omega':'ω','\\Omega':'Ω','\\alpha':'α','\\beta':'β','\\gamma':'γ','\\pi':'π','\\varphi':'φ','\\phi':'φ','\\eta':'η','\\sigma':'σ','\\theta':'θ','\\tau':'τ','\\varepsilon':'ε','\\to':'→','\\rightarrow':'→','\\Rightarrow':'⇒','\\leq':'≤','\\le':'≤','\\geq':'≥','\\ge':'≥','\\neq':'≠','\\pm':'±','\\infty':'∞','\\left':'','\\right':'','\\quad':' ','\\qquad':' ','\\%':'%','\\,':' ','\\;':' ','\\ ':' ','\\!':'','\\\\':' '};
+Object.keys(G).sort((a,b)=>b.length-a.length).forEach(k=>{if(/^\\[a-zA-Z]+$/.test(k))s=s.replace(new RegExp(k.replace(/\\/g,'\\\\')+'(?![a-zA-Z])','g'),G[k]);else s=s.split(k).join(G[k])});
+s=s.replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g,'$1');
+s=s.replace(/\\sqrt\[3\]\{([^{}]*)\}/g,(m,a)=>'∛('+a+')').replace(/\\sqrt\{([^{}]*)\}/g,(m,a)=>/^[\w.,]+$/.test(a)?'√'+a:'√('+a+')');
+const W=x=>/^[\w.,·]+$/.test(x)?x:'('+x+')';
+for(let i=0;i<4;i++)s=s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,(m,a,b)=>W(a)+'/'+W(b));
+s=s.replace(/\^\{([^{}]*)\}/g,(m,a)=>[...a].every(c=>SUPM[c])?[...a].map(c=>SUPM[c]).join(''):'^('+a+')').replace(/\^([0-9+\-\u2212n])/g,(m,a)=>SUPM[a]);
+s=s.replace(/_\{([^{}]*)\}/g,(m,a)=>[...a].every(c=>SUBM[c])?[...a].map(c=>SUBM[c]).join(''):'_'+a).replace(/_([0-9])/g,(m,a)=>SUBM[a]);
+return s.replace(/[{}]/g,'')}
+function typeset(el){try{drawGraphs(el);drawSchemes(el);drawNumlines(el);drawGeo(el)}catch(e){}try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});else{el._t=(el._t||0)+1;if(el._t>12){el.innerHTML=el.innerHTML.replace(/\$\$?([^$]+)\$\$?/g,(m,a)=>plainMath(a))}else setTimeout(()=>typeset(el),800)}}catch(e){}}
+// Groq adapter: the API key stays on the Netlify server, never in this page.
+sample = async (prompt, options={}) => {
+  const images = [];
+  for (const blob of (options.images || [])) {
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(',')[1]);
+      reader.onerror = reject; reader.readAsDataURL(blob);
+    });
+    images.push({ mimeType: blob.type || 'image/jpeg', data });
+  }
+  const response = await fetch('/.netlify/functions/ask-groq', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    signal: options.signal,
+    body: JSON.stringify({prompt, images, json: !!options.json})
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) { const e = new Error(result.error || 'Ошибка сервера'); e.code=result.code || 'upstream_error'; throw e; }
+  const answer = result.text || '';
+  if (options.onText) options.onText({text:answer});
+  if (!answer) { const e=new Error('Пустой ответ'); e.code='empty_completion'; throw e; }
+  return {text:answer, truncated:false};
+};
+sample.json = async (prompt, options={}) => {
+  const result = await sample(prompt, {...options, json:true});
+  try { return JSON.parse(result.text.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')); }
+  catch { const e=new Error('ИИ вернул ответ не в формате JSON. Нажмите ещё раз.'); e.code='empty_completion'; throw e; }
+};
+imgOK = true; imgMax = 4;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+['a','b','c','d','e','f','g','h','i','j','k'].forEach(i=>$('#'+i).hidden=b.dataset.t!==i)});
+
+const imgs=n=>photo[n]&&photo[n].length?photo[n]:null;
+const withN=(p,im)=>im&&im.length>1?'Приложено '+im.length+' фото: это части одного материала, обработай все по порядку.\n'+p:p;
+function shrink(f,side){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();
+i.onload=()=>{const k=Math.min(1,side/Math.max(i.width,i.height)),c=document.createElement('canvas');
+c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+c.toBlob(b=>{URL.revokeObjectURL(u);b?ok(b):no()},'image/jpeg',.8)};i.onerror=no;i.src=u})}
+function buildPickers(){document.querySelectorAll('.pp').forEach(el=>{const n=+el.dataset.n,one=n===6;
+el.innerHTML='<label class="drop"><input type="file" accept="image/*" '+(one?'':'multiple')+' hidden><span>📷 '+(one?'Добавить фото карты':'Добавить фото (несколько сразу; на ПК можно Ctrl+V)')+'</span></label><div class="thumbs"></div><div class="cnt muted"></div>';
+const inp=el.querySelector('input'),box=el.querySelector('.thumbs'),cnt=el.querySelector('.cnt');
+const mx=()=>one?1:Math.min(12,imgMax);
+const render=()=>{box.innerHTML='';photo[n].forEach((b,i)=>{const d=document.createElement('div');d.className='tb';const im=document.createElement('img');im.src=URL.createObjectURL(b);const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{photo[n].splice(i,1);render()};d.append(im,x);box.append(d)});cnt.textContent=photo[n].length?photo[n].length+' из '+mx():''};
+el.render=render;inp.onchange=async e=>{if(one)photo[n]=[];const fs=[...e.target.files].slice(0,mx()-photo[n].length);inp.value='';if(!fs.length){render();return}
+cnt.textContent='Обрабатываю…';const tot=photo[n].length+fs.length,side=tot>2?1400:1600;
+for(const f of fs){try{photo[n].push(await shrink(f,side))}catch(x){}}
+render()}})}
+document.addEventListener('click',e=>{const sg=e.target.closest('[data-sg]');if(sg){const i=$('#'+sg.dataset.sg),v=i.value.trim();i.value=v.startsWith('-')?v.slice(1):'-'+v;i.focus();return}const c=e.target.closest('.chip');if(!c)return;const t=$('#'+c.parentNode.dataset.for);t.value=(t.value&&!c.dataset.rp?t.value+'\n':'')+c.dataset.v;t.focus()});
+
+function fail(el,e){const c=e&&e.code,m={not_granted:'Вы не разрешили использовать Groq. Нажмите кнопку ещё раз и подтвердите доступ.',rate_limited:'Закончился лимит запросов Groq или их слишком много. Подождите и попробуйте позже.',images_unavailable:'Фото здесь недоступны, вставьте текст.',image_rejected:'Фото не подошли: слишком большие или не читаются. Уберите часть фото или добавьте другие.',session_expired:'Нужно заново войти в аккаунт Groq. Обновите страницу.',refused:'Groq не стал отвечать на этот запрос. Перефразируйте задание.',empty_completion:'Ответ пришёл пустым. Упростите задание или добавьте текст.',prompt_too_large:'Слишком много текста, сократите.',upstream_error:'Сбой связи с Groq. Проверьте подключение и ключ GROQ_API_KEY в Netlify. Нажмите кнопку ещё раз. Если повторится, добавьте 1-2 фото вместо нескольких и проверьте интернет.',cancelled:''};
+el.innerHTML='<div class="card err">'+esc(m[c]!=null?m[c]:'Не получилось. Попробуйте ещё раз.')+(c?' <span class="muted">['+esc(c)+']</span>':'')+'</div>'}
+
+const MEM={subj:'m-s',pred:'m-p',def:'m-d',add:'m-a',adv:'m-v'};
+const LEG='<div class="lg"><span><span class="m-s">подлежащее</span></span><span><span class="m-p">сказуемое</span></span><span><span class="m-d">определение</span></span><span><span class="m-a">дополнение</span></span><span><span class="m-v">обстоятельство</span></span></div>';
+function sentHtml(s){const T=s.tokens||[],first={},last={},kind={};
+T.forEach((k,i)=>{if(k.c!=null){if(first[k.c]==null)first[k.c]=i;last[k.c]=i}});
+(s.clauses||[]).forEach(c=>kind[c.id]=c.k);
+const br=ch=>'<div class="w br"><small></small><span>'+ch+'</span></div>';
+let h='';
+T.forEach((k,i)=>{
+Object.keys(first).forEach(id=>{if(first[id]===i&&kind[id])h+=br(kind[id]==='sub'?'(':'[')});
+h+=k.r?'<div class="w c"><small>правило '+esc(k.r)+'</small><span>'+esc(k.t)+'</span></div>':'<div class="w'+(k.fix?' fix':'')+(k.o?' og':'')+'"><small>'+esc(k.p||'')+'</small><span class="'+(MEM[k.m]||'')+'">'+esc(k.t)+'</span></div>';
+Object.keys(last).forEach(id=>{if(last[id]===i&&kind[id])h+=br(kind[id]==='sub'?')':']')})});
+const gs=(s.groups||[]).map(g=>esc(g.type)+': «'+esc(g.text)+'»').join('; ');
+return '<div class="sent">'+h+'</div>'+(s.scheme?'<div class="muted">Схема: <b>'+esc(s.scheme)+'</b></div>':'')+(gs?'<div class="muted">'+gs+'</div>':'');}
+$('#go1').onclick=async()=>{
+const t=$('#txt').value.trim(),im=imgs(1),out=$('#res1');
+if(!sample)return;if(!t&&!im){out.innerHTML='<div class="card muted">Вставьте текст или добавьте фото.</div>';return}
+if(im&&!imgOK){fail(out,{code:'images_unavailable'});return}
+const btn=$('#go1');btn.disabled=true;out.innerHTML='<div class="card muted">Думаю…</div>';
+const prompt=`Ты строгий учитель русского языка. ${t?'Текст пользователя:\n'+t+(im?'\nТакже есть фото с заданием — учти и его.':''):'На фото пример или текст. Сначала точно прочитай его.'}
+Исправь орфографию, пунктуацию и грамматику, затем сделай разбор. Верни ТОЛЬКО JSON без markdown:
+{"corrected":"исправленный текст","errors":[{"was":"было","now":"стало","why":"правило кратко"}],"sentences":[{"tokens":[{"t":"слово","p":"сущ.","m":"subj","o":false,"c":1,"fix":false},{"t":",","r":1}],"clauses":[{"id":1,"k":"main"},{"id":2,"k":"sub"}],"scheme":"[ ], (что …)","groups":[{"type":"причастный оборот","text":"…"}]}],"rules":[{"n":1,"text":"правило постановки запятой"}]}
+Правила: в tokens каждое слово и каждый знак препинания по порядку. У слов p — часть речь (сущ., прил., гл., нареч., мест., числ., предлог, союз, частица, межд., прич., дееприч.). У каждой запятой r — номер из rules, где объяснено правило (например «запятая перед союзом а между частями сложного предложения»). fix:true у слов, в которых исправлена ошибка. Если ошибок нет, errors пустой. Если на фото задание, выполни его в corrected. Дополнительно разбери члены предложения: у слов поле m — subj (подлежащее), pred (сказуемое), def (определение), add (дополнение), adv (обстоятельство); у предлогов, союзов и частиц m не указывай. o:true ставь словам, входящим в обособленный оборот или обособленный член (причастный оборот, деепричастный оборот, обособленное определение, приложение, обстоятельство). Для сложных предложений у слов укажи c — номер части, в clauses опиши части: k main (главная) или sub (придаточная); запятые между частями без c. У простых предложений c и clauses не указывай. scheme — схема предложения: главные части в [ ], придаточные в ( ) с союзом, например «[ ], (что …)»; для простого предложения с оборотом дай схему вида «[ … , о.о. , … ]». groups — список обособленных оборотов с их типом и текстом. Если разбор частей или оборотов невозможен, не выдумывай.`;
+try{const d=await sample.json(withN(prompt,im),im?{images:im}:{});
+const rules={};(d.rules||[]).forEach(r=>rules[r.n]=r.text);
+let h='<div class="card"><b>Исправленный текст</b><div class="corr">'+esc(d.corrected||'')+'</div></div>';
+h+='<div class="card"><b>Ошибки</b>'+((d.errors||[]).length?d.errors.map(e=>`<div class="er"><s>${esc(e.was)}</s> → <b>${esc(e.now)}</b><br><span class="muted">${esc(e.why)}</span></div>`).join(''):'<p class="muted">Ошибок не найдено 🎉</p>')+'</div>';
+h+='<div class="card"><b>Разбор предложений</b>'+LEG+(d.sentences||[]).map(sentHtml).join('');
+const used=Object.keys(rules);
+if(used.length)h+='<p><b>Правила запятых</b></p>'+used.map(n=>`<div class="er"><b>${esc(n)}.</b> ${esc(rules[n])}</div>`).join('');
+out.innerHTML=h+'</div>'}catch(e){fail(out,e)}
+btn.disabled=false};
+
+function md(s){const L=s.split('\n');let h='',i=0,list=null;
+const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const close=()=>{if(list){h+='</'+list+'>';list=null}};
+while(i<L.length){const l=L[i].trim();
+let mm=l.match(/^```(graph|scheme|numline|geo)/);if(mm){close();let g='';i++;while(i<L.length&&!/^```/.test(L[i].trim())){g+=L[i]+'\n';i++}i++;h+='<div class="'+({graph:'gr',scheme:'sc',numline:'nl',geo:'geo'}[mm[1]])+'" data-g="'+esc(g)+'"></div>';continue}
+if(/^\|.*\|$/.test(l)&&i+1<L.length&&/^\|[\s:|-]+\|$/.test(L[i+1].trim())){close();
+const row=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+h+='<table><tr>'+row(l).map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr>';i+=2;
+while(i<L.length&&/^\|.*\|$/.test(L[i].trim())){h+='<tr>'+row(L[i].trim()).map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>';i++}
+h+='</table>';continue}
+let m;
+if(m=l.match(/^#{1,4}\s+(.*)/)){close();h+='<h2>'+inl(m[1])+'</h2>'}
+else if(m=l.match(/^[-*•]\s+(.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+='<li>'+inl(m[1])+'</li>'}
+else if(m=l.match(/^\d+[.)]\s+(.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+='<li>'+inl(m[1])+'</li>'}
+else if(l){close();h+='<p>'+inl(l)+'</p>'}else close();i++}
+close();return h}
+
+let ctl=null;
+$('#stop').onclick=()=>ctl&&ctl.abort();
+$('#go2').onclick=async()=>{
+const r=$('#req').value.trim(),im=imgs(2),out=$('#res2');if(!sample)return;
+if(!r&&!im){return}
+if(im&&!imgOK){out.hidden=false;fail(out,{code:'images_unavailable'});return}
+const btn=$('#go2');btn.disabled=true;$('#stop').hidden=false;out.hidden=false;out.textContent='Думаю…';$('#act').hidden=true;
+ctl=new AbortController();
+const prompt=`Ты помощник студента. Ответь на русском языке в Markdown. Конспект: заголовки ##, короткие списки, ключевые термины **жирным**. Если просят таблицу, делай таблицу Markdown с | и строкой-разделителем. Формулы пиши в LaTeX: в строке $...$, отдельной строкой $$...$$. Если просят схему (например «схема от слова», «со стрелками влево и вправо»), выдай блок: первая строка ${'`'.repeat(3)}scheme, затем одна строка JSON {"center":"слово","left":["пункт","пункт"],"right":["пункт",{"t":"пункт","sub":["подпункт"]}]}, последняя строка ${'`'.repeat(3)}. Слева и справа по 2-5 коротких пунктов. Ничего лишнего.\nПросьба: ${r||'Сделай конспект по материалу на фото.'}${im?'\nМатериал на фото: прочитай его и используй.':''}`;
+try{const o={signal:ctl.signal,onText:({text})=>{lastMd=text;out.innerHTML=md(text)}};if(im)o.images=im;
+const x=await sample(withN(prompt,im),o);lastMd=x.text;out.innerHTML=md(lastMd);typeset(out);$('#act').hidden=false}
+catch(e){if(e&&e.text){lastMd=e.text;out.innerHTML=md(lastMd);typeset(out);$('#act').hidden=false}else if(!(e&&e.code==='aborted'))fail(out,e);else out.textContent='Остановлено.'}
+btn.disabled=false;$('#stop').hidden=true};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(lastMd);$('#cp').textContent='Скопировано ✓'}catch(e){$('#cp').textContent='Не вышло, выделите вручную'}setTimeout(()=>$('#cp').textContent='Копировать',2000)};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastMd],{type:'text/markdown;charset=utf-8'}));a.download='konspekt.md';a.click();URL.revokeObjectURL(a.href)};
+
+const nv=id=>{const v=parseFloat(String($(id).value).replace(',','.').replace(/[\u2212\u2013\u2014]/g,'-'));return isFinite(v)?v:null};
+function mpar(){const a=nv('#gx1'),b=nv('#gx2');if(a==null||b==null||b<=a)return '';const h=nv('#gx3');const st=h>0?h:1;
+return ' Пользователь задал параметры таблицы и графика: x от '+a+' до '+b+' с шагом '+st+'. Если в задании есть функция, обязательно построй её график: в JSON блока graph укажи xmin='+a+', xmax='+b+' и "table":{"from":'+a+',"to":'+b+',"step":'+st+'}. Саму таблицу значений в тексте НЕ пиши: сайт посчитает и выведет её сам.';}
+$('#go3').onclick=async()=>{
+const t=$('#mt').value.trim(),im=imgs(3),out=$('#res3');if(!sample)return;
+out.hidden=false;
+if(!t&&!im){out.innerHTML='<span class="muted">Вставьте задание или добавьте фото.</span>';return}
+if(im&&!imgOK){fail(out,{code:'images_unavailable'});return}
+const btn=$('#go3');btn.disabled=true;out.textContent='Решаю, это может занять до пары минут…';
+const prompt=`Ты учитель математики.${mpar()} Реши все задания${t?' из текста ниже':' с фото'} как готовую запись для тетради, в Markdown. Пиши ТОЛЬКО то, что ученик должен записать в тетрадь: цепочка формул и короткие пометки (Проверка:, Ответ:). Никаких объяснений словами, вступлений, выводов и комментариев вроде «заметим, что». Каждое преобразование пиши с новой строки, БЕЗ знаков равносильности и следования (не используй \\Leftrightarrow, \\Rightarrow, <=>), системы через \\begin{cases}...\\end{cases}. ОДЗ пиши в начале как систему условий с фигурной скобкой, каждое условие с новой строки, например $$\\begin{cases}x+3\\ge 0\\\\2x+7\\ge 0\\\\x\\ge 0\\end{cases}$$ (слово «ОДЗ» не пиши). Там, где в задании просят область определения или множество значений функции, запиши их в самом конце решения: $D(f)=...$, $E(f)=...$. Возведение в степень пиши просто следующей строкой, без пометок над знаком равенства. Словами не поясняй. Умножение и деление обеих частей пиши справа от строки через вертикальную черту, например $x+4=2 \\quad\\Big|\\ :2$ или $\\quad\\Big|\\ \\cdot 3$, словами не поясняй.
+${t?'Задания:\n'+t:'Сначала внимательно прочитай условия на фото.'}${t&&im?'\nТакже учти фото.':''}
+Требования: для каждого задания заголовок ## и сначала перепиши условие формулой так же, как в оригинале. Все формулы пиши в LaTeX: в строке $...$, отдельной строкой $$...$$ (одна формула на одной строке). Дроби только \\frac{a}{b}, корни \\sqrt{...} и \\sqrt[3]{...}, степени x^{2}. Если уравнение квадратное или сводится к квадратному (в том числе при нахождении корней для неравенства), решай его ТОЛЬКО через дискриминант, не через теорему Виета и не разложением, и расписывай решение полностью, это исключение из правила «коротко»: приведи к виду $ax^2+bx+c=0$ и запиши $a=…$, $b=…$, $c=…$; затем $D = b^2-4ac = $ подстановка с числами $= $ число; затем корни полностью, каждый отдельной строкой: $x_1 = \\frac{-b+\\sqrt{D}}{2a} = $ подстановка с числами $= $ число и $x_2 = \\frac{-b-\\sqrt{D}}{2a} = $ подстановка с числами $= $ число. Корень из D извлекай явно, например $\\sqrt{49}=7$. Если $D=0$, один корень $x=\\frac{-b}{2a}$ с подстановкой, если $D<0$, напиши «корней нет, D < 0». Модуль пиши \\lvert x\\rvert. Вертикальная черта | разрешена только как \\Big| справа от строки с действием. Для уравнений с корнями: система ОДЗ, затем решение, затем короткая проверка корней подстановкой, посторонние зачеркни словом «не подходит». В конце каждого задания строка **Ответ:** с формулой. Таблицу значений и график делай ТОЛЬКО если их просят в задании (построить график, исследовать функцию) или они написаны в тексте просьбы. Тогда сначала таблица Markdown из двух строк: первая строка | x | значения … |, вторая | y | значения … |, с разделителем |---|---|…, 7–9 точек, для корня начиная с границы области определения. Потом график блоком, первая строка которого ${'`'.repeat(3)}graph, далее одна строка JSON, последняя строка ${'`'.repeat(3)}: {"fns":[{"f":"2-sqrt(x+4)","label":"y = 2 - sqrt(x+4)"}],"xmin":-5,"xmax":8,"ymin":-3,"ymax":4,"points":[[-4,2],[-3,1]]}. В f синтаксис math.js: sqrt(x), cbrt(x), abs(x), x^2, умножение *, e^x, log(x) — натуральный. points — точки из таблицы. Всегда задавай целые xmin, xmax, ymin, ymax так, чтобы график помещался примерно в 20 на 20 клеток: масштаб 1 клетка = 1 единица, как в тетради. Для неравенств (реши неравенство) решай методом интервалов и после преобразований построй числовую прямую блоком: первая строка ${'`'.repeat(3)}numline, затем одна строка JSON, последняя строка ${'`'.repeat(3)}. Формат: {"label":"","pts":[{"x":-1,"closed":true,"label":"-1"},{"x":3,"closed":false,"label":"3"}],"signs":["+","-","+"],"hatch":[[null,-1],[3,null]]}. pts идут слева направо, closed true для нестрогих знаков (≤, ≥) и закрашенных точек, false для строгих и выколотых. signs: знак выражения на каждом промежутке слева направо (на один больше, чем точек). hatch: промежутки решения (штриховка), null означает бесконечность, числа совпадают с x точек. Для системы неравенств дай блок на каждое неравенство и итоговый блок. Если неравенство квадратное или сводится к квадратному, вместо числовой прямой начерти параболу блоком graph: сначала реши уравнение через дискриминант, затем функция f(x) = левая часть минус правая часть (синтаксис math.js), xmin и xmax на 2-3 клетки шире корней, целые ymin и ymax так, чтобы были видны вершина и ось OX, добавь "roots":[{"x":1,"closed":true,"label":"x1 = 1"},{"x":3,"closed":true,"label":"x2 = 3"}] (корни на оси OX: closed true для нестрогих знаков ≤ ≥ закрашенные, false для строгих выколотые) и "shade":[[null,1],[3,null]] (промежутки решения, подсвечиваются на оси OX, null означает бесконечность). Пример: {"fns":[{"f":"x^2-4x+3","label":"y = x² − 4x + 3"}],"xmin":-1,"xmax":5,"ymin":-2,"ymax":6,"roots":[{"x":1,"closed":true,"label":"1"},{"x":3,"closed":true,"label":"3"}],"shade":[[null,1],[3,null]]}. Для остальных неравенств оставь числовую прямую numline. Если задание по геометрии (треугольник, окружность, четырёхугольник, фигура в пространстве), сначала начерти чертёж блоком: первая строка ${'`'.repeat(3)}geo, затем одна строка JSON, последняя строка ${'`'.repeat(3)}, после него **Дано:**, **Найти:**, **Решение:**, **Ответ:**. Формат JSON: {"pts":{"A":[0,0],"B":[6,0],"C":[1,4]},"seg":[["A","B"],["B","C"],["A","C"]],"dash":[],"circ":[{"o":"O","r":3}],"right":[["A","B","C"]],"eq":[[["A","B"],["A","C"]]],"ang":[{"p":["A","B","C"],"t":"30°"}],"len":[{"s":["A","B"],"t":"5 см"}],"poly":[["A","B","C"]]}. Координаты в обычной системе (y вверх), числа примерно от 0 до 10. Чертёж должен точно соответствовать условию: равные стороны действительно равны, прямые углы прямые, параллельные линии параллельны, заданные углы соблюдены, высоты, медианы, биссектрисы, касательные построены верно (вычисли координаты точек). right: [P,V,Q] прямой угол в вершине V. eq: группы равных отрезков, у каждой группы своё число засечек. ang: дуга в вершине V между лучами VP и VQ с подписью t. len: подпись длины отрезка. Окружность: o имя центра или [x,y], r радиус. Для объёмных фигур рисуй проекцию, невидимые рёбра в dash. Подписывай точки буквами из условия, неизвестные величины как x или ?. В конце строка **Ответ:** с промежутком, например $x \in (-\infty; -1] \cup [3; +\infty)$. Можно несколько функций в fns.`;
+try{const o={modelTier:'complex'};if(im)o.images=im;const x=await sample(withN(prompt,im),o);out.innerHTML=md(x.text);typeset(out)}catch(e){fail(out,e)}
+btn.disabled=false};
+
+runTab(4,im=>{const t=$('#et').value.trim();if(!t&&!im)return;return `Ты репетитор английского для русскоязычного школьника. Ответ на русском, кратко, Markdown.\n${t?'Запрос:\n'+t:'Прочитай задание на фото.'}\nЕсли это слово или короткая фраза: перевод (несколько значений), транскрипция, часть речи, 2 коротких примера с переводом. Если русский текст: переведи на английский. Если это задание или упражнение: выполни его, ответы по пунктам и в одну строку правило. Если не уверен в слове, так и скажи, ничего не выдумывай.`});
+runTab(5,()=>{const q=$('#pq').value.trim();if(!q)return;const sm=$('#ps').value.trim();return `Напиши ${$('#pt').value.toLowerCase()} на тему: ${q}.\nПиши от первого лица как ученик (уровень: ${$('#pl').value.trim()||'школа'}), простым естественным языком, без сложных терминов и канцелярита. Объём: ${$('#pn').value}.${sm?'\nСтиль возьми из образца моего текста:\n'+sm:''}\nЕсли это презентация: план слайдов, у каждого слайда заголовок, 3-4 коротких пункта и 2-3 предложения текста для выступления. Если сочинение: вступление, основная часть с аргументами, вывод. Факты только проверенные, ничего не выдумывай. Ответ на русском в Markdown, без вступлений.`});
+runTab(6,im=>{const q=$('#mq').value.trim();if(!q&&!im)return;return `Ты учитель ${$('#ms').value}. Составь материал для оформления контурной карты. Тема: ${q||'как на фото'}.\nОтвет на русском в Markdown. Структура: 1) Таблица объектов для нанесения: №, объект, что это, как обозначить (цвет или значок), сгруппируй по видам (границы, города, реки, горы, события и даты для истории). 2) Условные обозначения для переписывания в легенду. 3) Название карты и подпись. 4) Короткие советы, как оформить аккуратно на отлично: цвета, печатные подписи, штриховка.${im?'\nНа фото пустая контурная карта: для каждого объекта подскажи, где его примерно искать на ней (сторона света, рядом с чем).':''}\nТолько проверенные объекты и даты, если не уверен, не включай.`},'complex');
+
+runTab(7,im=>{const t=$('#gt7').value.trim();if(!t&&!im)return;return `Ты учитель физики и химии. ${t?'Задания:\n'+t:'Прочитай все задания на фото по порядку.'}\nОпредели тип каждого задания и оформи ТОЛЬКО то, что ученик должен записать в тетрадь. Без вступлений, пояснений и комментариев. Ответ на русском в Markdown, нумерация как в задании.\nВАЖНО: не используй LaTeX, обратные косые черты и знаки доллара. Формулы и числа пиши обычным текстом с символами Юникода: m = 2 кг, v = 3 м/с, Q = c·m·Δt, ρ = m/V, x², √, ×, ≈, ≤, степени ² ³ ⁻¹, индексы ₀ ₁ ₂, химические формулы H₂SO₄, уравнения реакций 2H₂ + O₂ → 2H₂O, дроби через / (например, v = s/t).\nЗадача: четыре блока, каждый с новой строки: **Дано:** (каждая величина отдельной строкой, например m = 2 кг; при необходимости строка «Перевод в СИ:»), **Найти:** (искомые величины), **Решение:** (формулы, подстановка с единицами, расчёт; в химии уравнение реакции с коэффициентами, молярные массы, количество вещества), **Ответ:**.\nВопрос или определение: короткий ответ в 1-3 предложения или формула с единицами, как записывают в тетрадь.\nТест: для каждого вопроса номер и правильный вариант, например «1) б», если нужно, рядом краткая запись (формула или расчёт в одну строку) без объяснений.\nПроверяй расчёты, ничего не выдумывай. Если задание на фото неразборчиво, напиши его номер и «не разобрал».`},'complex',plainMath);
+runTab(8,im=>{const t=$('#gq').value.trim();if(!t&&!im)return;const k=$('#gt').selectedIndex,cl=$('#gl').value.trim()||'школа';
+const task=[`Напиши подробное изложение исходного текста: сохрани содержание, последовательность и стиль автора, ничего не добавляй от себя, объём близок к тексту.`,
+`Напиши сжатое изложение исходного текста: сократи примерно втрое, используй приёмы сжатия (исключение, обобщение, упрощение), сохрани главную мысль и 3-5 микротем, без оценок и своих мыслей.`,
+`Напиши сочинение. Структура: вступление, тезис, два аргумента (один из литературы с реальным произведением, другой из жизненного опыта), вывод. Цитаты и факты только настоящие, ничего не выдумывай. В конце одной строкой перечисли использованные произведения.`][k];
+return `${task}\nУровень: ${cl}. Объём: ${$('#gn').value}. Пиши от первого лица как ученик, простым естественным грамотным языком. ${t?(k===2?'Тема:\n':'Исходный текст:\n')+t:'Текст или тема на фото, сначала прочитай их.'}\nОтвет на русском, сразу текст без вступлений.`},'complex');
+
+/* ---- контурная карта: картинка с нанесёнными объектами ---- */
+let MAP=null;
+const oldGo6=$('#go6').onclick;
+function mapDraw(){const cv=$('#mapcv');if(!cv||!MAP)return;const W=cv.width,H=cv.height,ctx=cv.getContext('2d'),f=W/520;
+ctx.drawImage(MAP.img,0,0,W,H);const X=p=>p[0]/100*W,Y=p=>p[1]/100*H;
+const C={river:'#1e66d0',border:'#c0262d',route:'#8a2be2',mountain:'#7a4a1c',city:'#111',area:'#1d7a3a',sea:'#1e66d0'};
+MAP.items.forEach(it=>{const k=it.kind,pts=it.pts,col=it.color||C[k]||'#111';
+ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2.2*f;ctx.lineJoin='round';
+if(pts.length>1&&(k==='river'||k==='border'||k==='route')){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p),Y(p)):ctx.moveTo(X(p),Y(p)));if(k==='border')ctx.setLineDash([8*f,5*f]);ctx.stroke();ctx.setLineDash([]);
+if(k==='route'){const a=pts[pts.length-2],b=pts[pts.length-1],g=Math.atan2(Y(b)-Y(a),X(b)-X(a)),z=11*f;ctx.beginPath();ctx.moveTo(X(b),Y(b));ctx.lineTo(X(b)-z*Math.cos(g-.45),Y(b)-z*Math.sin(g-.45));ctx.lineTo(X(b)-z*Math.cos(g+.45),Y(b)-z*Math.sin(g+.45));ctx.closePath();ctx.fill()}}
+else if(k!=='area'&&k!=='sea'){const x=X(pts[0]),y=Y(pts[0]),r=5*f;ctx.beginPath();if(k==='mountain'){ctx.moveTo(x,y-r*1.4);ctx.lineTo(x+r*1.3,y+r);ctx.lineTo(x-r*1.3,y+r);ctx.closePath()}else ctx.arc(x,y,r,0,7);ctx.fill()}
+const a=pts[Math.floor(pts.length/2)],tx=X(a)+7*f,ty=Y(a)-7*f;
+ctx.font=((k==='sea'||k==='area')?'italic ':'bold ')+(15*f)+'px sans-serif';ctx.lineWidth=3.6*f;ctx.strokeStyle='#fff';ctx.strokeText(it.name,tx,ty);ctx.fillStyle=col;ctx.fillText(it.name,tx,ty)})}
+(()=>{let dr=null;
+const pos=e=>{const r=$('#mapcv').getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]};
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='mapcv'||!MAP)return;if(!$('#mv').checked&&e.pointerType!=='mouse')return;
+const q=pos(e);let best=null,bd=1e9;MAP.items.forEach(it=>{const a=it.pts[Math.floor(it.pts.length/2)],d=Math.hypot(a[0]-q[0],a[1]-q[1]);if(d<bd){bd=d;best=it}});
+if(best&&bd<7){dr={it:best,x:q[0],y:q[1]};try{e.target.setPointerCapture(e.pointerId)}catch(x){}}});
+document.addEventListener('pointermove',e=>{if(!dr)return;const q=pos(e),dx=q[0]-dr.x,dy=q[1]-dr.y;dr.x=q[0];dr.y=q[1];dr.it.pts.forEach(p=>{p[0]+=dx;p[1]+=dy});mapDraw()});
+document.addEventListener('pointerup',()=>{dr=null})})();
+$('#go6').onclick=async()=>{const im=imgs(6)?[photo[6][0]]:null;if(!im)return oldGo6();
+const out=$('#res6'),b=$('#go6');out.hidden=false;if(!sample)return;
+if(!imgOK){fail(out,{code:'images_unavailable'});return}
+b.disabled=true;out.textContent='Наношу объекты на карту, это может занять пару минут…';
+const q=$('#mq').value.trim();
+const prompt=`Ты учитель ${$('#ms').value}. На фото контурная карта. Тема: ${q||'определи по карте и выбери главное'}.\nОпредели положение объектов на ЭТОЙ карте. Координаты в процентах от ширины и высоты фото: x слева направо 0-100, y сверху вниз 0-100. Опирайся на контуры и сетку на фото. Верни ТОЛЬКО JSON без markdown: {"title":"Название карты","objects":[{"name":"Волга","kind":"river","pts":[[10,20],[12,25]]},{"name":"Москва","kind":"city","pts":[[30,40]]}],"legend":["▲ горы","● города","линия: реки"],"tips":"1-2 предложения"}. kind: city (точка), mountain (треугольник), river (pts 6-12 точек вдоль русла), border (граница, pts), route (маршрут со стрелкой на конце, pts), area или sea (только подпись региона или моря, pts из одной точки в центре). 10-25 объектов по теме, названия короткие, как на картах в атласе. Только реальные объекты и данные, ничего не выдумывай. Если на фото не контурная карта или положение определить нельзя, верни {"error":"причина"}.`;
+try{const d=await sample.json(prompt,{images:im,modelTier:'complex'});
+if(d.error){out.innerHTML='<span class="err">'+esc(d.error)+'</span>';b.disabled=false;return}
+const img=new Image();img.src=URL.createObjectURL(im[0]);await img.decode();
+const items=(d.objects||[]).map(o=>({name:String(o.name||''),kind:o.kind||'city',color:o.color,pts:(o.pts&&o.pts.length?o.pts:[[o.x,o.y]]).map(p=>[+p[0],+p[1]]).filter(p=>isFinite(p[0])&&isFinite(p[1]))})).filter(o=>o.pts.length&&o.name);
+MAP={img:img,items:items};
+out.innerHTML=(d.title?'<h2>'+esc(d.title)+'</h2>':'')+'<canvas id="mapcv" style="width:100%;height:auto;border:1px solid var(--bd);border-radius:10px"></canvas><div class="row"><label class="muted"><input type="checkbox" id="mv"> Двигать подписи пальцем</label><button class="b" id="mdl">Скачать картинку</button></div>'+((d.legend||[]).length?'<p><b>Условные обозначения:</b> '+d.legend.map(esc).join(' · ')+'</p>':'')+(d.tips?'<p>'+esc(d.tips)+'</p>':'')+'<p class="muted">Положение определил ИИ по вашему фото, возможны неточности. Проверьте по атласу и сдвиньте подписи.</p>';
+const cv=$('#mapcv');cv.width=img.naturalWidth;cv.height=img.naturalHeight;mapDraw();
+$('#mv').onchange=()=>{cv.style.touchAction=$('#mv').checked?'none':'auto'};
+$('#mdl').onclick=()=>{cv.toBlob(bl=>{if(!bl)return;const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='kontur_karta.png';a.click();URL.revokeObjectURL(a.href)},'image/png')}}
+catch(e){fail(out,e)}b.disabled=false};
+runTab(9,im=>{const t=$('#qt').value.trim();if(!t&&!im)return;const sb=$('#qs').selectedIndex,k=$('#qd').selectedIndex;
+const form=k===0?`Для каждого вопроса дай ТОЛЬКО: **Вывод:** 2-3 предложения, которые прямо отвечают на вопрос, и **Примеры:** 2-3 конкретных примера списком. Без длинных рассуждений.`:`Для каждого вопроса дай: ответ (подробность: ${$('#qd').value}) с объяснением и фактами, затем **Примеры:** 2-3 конкретных примера списком, затем **Вывод:** 1-2 предложения.`;
+return `Ты опытный учитель${sb>0?' ('+$('#qs').value.toLowerCase()+')':''}. ${t?'Вопросы:\n'+t:'Найди и внимательно прочитай все вопросы на фото.'}\nОтвет на русском в Markdown. Заголовок каждого вопроса: ## Вопрос N и сам вопрос курсивом. ${form} Примеры обязательны для каждого вопроса, они должны быть настоящими и по теме. Формулы только в LaTeX: в строке $...$, отдельной строкой $$...$$. Фактов и дат не выдумывай, если не уверен, скажи об этом. Если вопрос на фото неразборчив, так и напиши.`},'complex');
+runTab(10,im=>{const t=$('#jt').value.trim();if(!t&&!im)return;const k=$('#jp').selectedIndex;
+return `Ты учитель-предметник. ${t?'Задание практической работы:\n'+t:'Прочитай задание практической работы на фото (все фото по порядку).'}\nПредмет: ${k?$('#jp').value:'определи по заданию'}. Оформи практическую работу так, как её записывают в тетрадь, коротко и без лишних слов, в Markdown. Структура (названия разделов бери из задания, если они там есть): **Тема:**, **Цель работы:**, **Оборудование и материалы:**, **Ход работы:** (нумерованные короткие шаги), **Результаты:** (таблица Markdown, формулы в LaTeX, расчёты по шагам с единицами), **Вывод:** (2-4 предложения: что получили и как это связано с целью). Если в задании есть готовые данные, используй только их. Если нужны собственные измерения, а их в задании нет, не выдумывай их как настоящие: оставь таблицу для заполнения, дай формулы и один пример расчёта на условных числах с пометкой «пример, подставьте свои измерения». Если в задании есть вопросы или задачи, ответь на них в конце блоком **Ответы на вопросы:**. Если нужен рисунок или схема, напиши, что нарисовать и какие сделать подписи. Если на фото не описание практической работы, а набор задач или вариантов, реши задачи в формате: номер, **Дано:**, **Найти:**, **Решение:** (формулы в LaTeX, например $I = K \\cdot i$ для информатики), **Ответ:**, и не используй структуру практической работы. Формулы только в LaTeX: в строке $...$, отдельной строкой $$...$$. Ничего не выдумывай, если не уверен, скажи об этом.`},null);
+runTab(11,im=>{const t=$('#kt').value.trim();if(!t&&!im)return;const solve=$('#kr').selectedIndex===1;
+return `Ты учитель геометрии. ${t?'Условия:\n'+t:'Прочитай условия задач на фото по порядку.'}\nДля каждой задачи: заголовок ## Задача N, затем чертёж блоком: первая строка ${'`'.repeat(3)}geo, затем одна строка JSON, последняя строка ${'`'.repeat(3)}; затем **Дано:** и **Найти:** (формулы в LaTeX). ${solve?'Затем **Решение:** по шагам как в тетради и **Ответ:**.':'Решение не пиши.'}\nФормат JSON чертежа: {"pts":{"A":[0,0],"B":[6,0],"C":[1,4]},"seg":[["A","B"],["B","C"],["A","C"]],"dash":[],"circ":[{"o":"O","r":3}],"right":[["A","B","C"]],"eq":[[["A","B"],["A","C"]]],"ang":[{"p":["A","B","C"],"t":"30°"}],"len":[{"s":["A","B"],"t":"5 см"}],"poly":[["A","B","C"]]}. Координаты в обычной системе (y вверх), числа примерно от 0 до 10. Чертёж должен точно соответствовать условию: равные стороны действительно равны, прямые углы действительно прямые, параллельные линии параллельны, заданные углы и отношения длин соблюдены, высоты, медианы, биссектрисы, касательные построены верно (вычисли координаты точек пересечения и оснований). right: [P,V,Q] означает прямой угол в вершине V. eq: группы равных отрезков, у каждой группы своё число засечек. ang: дуга в вершине V между лучами VP и VQ с подписью t. len: подпись длины отрезка. poly: многоугольник для лёгкой заливки (необязательно). Окружность: o имя точки центра (или [x,y]), r радиус в тех же единицах. Для объёмных фигур (куб, пирамида, призма) нарисуй проекцию на плоскость: невидимые рёбра в dash. Подписывай точки буквами из условия, неизвестные величины как x или ?. Если на фото нет геометрии, так и напиши. Формулы только в LaTeX: в строке $...$, отдельной строкой $$...$$.`},'complex');
+function pushImages(files){const imgsF=[...files].filter(f=>f&&f.type&&f.type.startsWith('image/'));if(!imgsF.length)return false;
+const sec=[...document.querySelectorAll('section')].find(x=>!x.hidden),pp=sec&&sec.querySelector('.pp');if(!pp)return false;
+const inp=pp.querySelector('input[type=file]'),dt=new DataTransfer();imgsF.forEach(f=>dt.items.add(f));
+inp.files=dt.files;inp.dispatchEvent(new Event('change'));return true}
+document.addEventListener('paste',e=>{const c=e.clipboardData;if(!c)return;const fs=[...c.items||[]].filter(x=>x.kind==='file').map(x=>x.getAsFile());if(pushImages(fs))e.preventDefault()});
+document.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types||[]].includes('Files'))e.preventDefault()});
+document.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length&&pushImages(e.dataTransfer.files))e.preventDefault()});
+buildPickers();
+document.querySelectorAll('section').forEach(sec=>{const go=sec.querySelector('button.p');if(!go)return;
+const r=document.createElement('button');r.className='b';r.textContent='🧹 Сбросить';
+r.onclick=()=>{sec.querySelectorAll('textarea,input[type=text]').forEach(x=>x.value='');
+sec.querySelectorAll('.pp').forEach(pp=>{photo[+pp.dataset.n]=[];if(pp.render)pp.render()});
+sec.querySelectorAll('[id^="res"]').forEach(x=>{x.innerHTML='';if(x.classList.contains('card'))x.hidden=true});
+const ac=sec.querySelector('#act');if(ac)ac.hidden=true;if(sec.id==='f')MAP=null;if(sec.id==='b')lastMd=''};
+go.insertAdjacentElement('afterend',r)});
+function ensureLib(ok,url){setTimeout(()=>{if(ok())return;const sc=document.createElement('script');sc.src=url;document.head.appendChild(sc)},3500)}
+ensureLib(()=>window.math,'https://cdn.jsdelivr.net/npm/mathjs@12.4.1/lib/browser/math.js');
+ensureLib(()=>window.MathJax&&window.MathJax.typesetPromise,'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js');
+</script></main></body></html>
